@@ -4,14 +4,14 @@ Een sponsor-/partnervoorstel voor **Analogue** (Amsterdamse analoge camerawinkel
 
 ## De kern
 
-Analogue en Back to Being komen van tegenovergestelde kanten op hetzelfde woord uit: *present*. "Take your time" en "back to being" zijn dezelfde zin. Het voorstel: we filmen The Walk (120 km Camino, drie founders die bouwen met AI-agents) op **film**, met Analogue's camera's, tot een **minidocumentaire** en een **fotoboekje**. Analogue krijgt credit als fotografiepartner, het boekje en een pop-up expositie op de Zeedijk.
+Analogue en Back to Being komen van tegenovergestelde kanten op hetzelfde woord uit: *present*. "Take your time" en "back to being" zijn dezelfde zin. Het voorstel: we fotograferen The Walk (120 km Camino, drie founders die bouwen met AI-agents) op **film**, met Analogue's camera's, voor een **fotoboekje**. Analogue krijgt credit als fotografiepartner, het boekje en een pop-up expositie op de Zeedijk.
 
 ## Slide-structuur (9 slides)
 
 1. Cover (back to being × analogue)
 2. Thesis: being busy isn't being present
 3. What we do: the world as our office (The Walk + AI-agents + route)
-4. Where Analogue comes in: six days, shot on film (documentaire + boek)
+4. Where Analogue comes in: six days, photographed on film (fotoboek)
 5. The match: same idea, opposite directions
 6. Why MIND: MIND is the whole point
 7. The ask: cameras + film, liefst te houden
