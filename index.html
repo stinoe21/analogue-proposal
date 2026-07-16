@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Back to Being × Analogue · Proposal</title>
+<meta name="description" content="Three founders walk the Camino and hand a real mental-health product to MIND. We want to shoot the six days on film: your cameras, a mini-documentary and a photo book about being present." />
+<meta name="theme-color" content="#2A3723" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Back to Being × Analogue" />
+<meta property="og:description" content="A story about presence, shot on film. Your cameras on the Camino, a mini-documentary and a photo book." />
+<meta property="og:url" content="https://backtobeing.tech" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Back to Being × Analogue" />
+<meta name="twitter:description" content="A story about presence, shot on film. Your cameras on the Camino, a mini-documentary and a photo book." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --canvas:#FFFEF1; --ink:#2A3723; --grass:#97A081; --sand:#B9A26E;
+    --sky:#A7BDD5; --creek:#424D69; --muted:#8b9183; --bodyink:#4d564a;
+    --analog:#D9A441;
+    --serif:'Instrument Serif', Georgia, serif;
+    --sans:'Inter', system-ui, sans-serif;
+    --pad: clamp(40px, 8vw, 150px);
+    --padv: clamp(34px, 6vh, 84px);
+    --maxw: 900px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{ font-family:var(--sans); color:var(--ink); background:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased; }
+
+  #track{display:flex; height:100vh; width:100vw; transition:transform .7s cubic-bezier(.65,0,.2,1);}
+  .slide{ position:relative; min-width:100vw; height:100vh; overflow-y:auto; overflow-x:hidden;
+    display:flex; flex-direction:column; justify-content:center; padding:var(--padv) var(--pad); background:var(--canvas); }
+  .slide .inner{width:100%; max-width:var(--maxw); margin:auto;}
+
+  .eyebrow{ font-family:var(--sans); font-weight:400; font-size:clamp(13px,1.05vw,15px);
+    letter-spacing:.02em; color:var(--muted); margin-bottom:clamp(20px,2.8vw,30px); }
+  h1,h2{ font-family:var(--serif); font-weight:400; line-height:1.04; letter-spacing:-.01em;
+    color:var(--ink); font-size:clamp(40px,5.8vw,82px); }
+  h1.xl,h2.xl{font-size:clamp(46px,6.8vw,94px);}
+  h2.lg{font-size:clamp(36px,4.9vw,68px);}
+  .it{font-style:italic; color:var(--grass);}
+  .lead{ font-family:var(--sans); font-weight:400; line-height:1.6; color:var(--bodyink);
+    font-size:clamp(18px,1.65vw,22px); max-width:52ch; margin-top:clamp(18px,2.2vw,28px); }
+  .lead .em{color:var(--ink); font-weight:500;}
+
+  .slide.dark{background:var(--creek); color:var(--canvas);}
+  .slide.tree{background:var(--ink);}
+  .slide.dark h1,.slide.dark h2{color:var(--canvas);}
+  .slide.dark .it{color:var(--sky);}
+  .slide.tree .it{color:var(--sand);}
+  .slide.dark .eyebrow{color:rgba(255,254,241,.6);}
+  .slide.dark .lead{color:rgba(255,254,241,.8);}
+  .slide.dark .lead .em{color:#fff;}
+
+  /* analogue accent (slides 04 + 08) */
+  .slide.analog .it{color:var(--analog);}
+  .slide.analog .rows .k{color:var(--analog);}
+
+  .slide.cover{text-align:center;}
+  .slide.cover .inner{max-width:800px;}
+  .wordmark{font-family:var(--sans); font-weight:500; font-size:clamp(15px,1.5vw,19px); letter-spacing:.06em; color:var(--grass); text-transform:lowercase; margin-bottom:clamp(26px,3.4vw,46px);}
+  .cover h1{font-size:clamp(44px,6.6vw,92px);}
+  .cover .eyebrow{margin:clamp(24px,3vw,36px) 0 0; color:var(--muted);}
+  .cover-meta{font-family:var(--sans); font-size:clamp(12px,1.1vw,14px); color:var(--muted); letter-spacing:.03em; margin-top:14px;}
+
+  /* co-brand lockup: BtB mark + analogue wordmark with an x between */
+  .cobrand{display:inline-flex; align-items:flex-end; justify-content:center; gap:clamp(20px,3.2vw,44px); margin-bottom:clamp(30px,3.8vw,52px);}
+  .cobrand .cb-side{display:flex; flex-direction:column; align-items:center; gap:clamp(11px,1.3vw,17px);}
+  .cobrand .cb-btb{width:clamp(66px,8vw,98px); height:auto; color:var(--grass);}
+  .cobrand .cb-analogue{font-family:var(--sans); font-weight:500; font-size:clamp(30px,4.4vw,52px); letter-spacing:-.02em; color:var(--ink); line-height:.82; text-transform:lowercase;}
+  .cobrand .cb-label{font-family:var(--sans); font-weight:500; font-size:clamp(13px,1.35vw,17px); letter-spacing:.05em; color:var(--muted); text-transform:lowercase;}
+  .cobrand .cb-x{font-family:var(--serif); font-style:italic; font-size:clamp(22px,2.7vw,36px); color:var(--muted); opacity:.55; align-self:center; margin-bottom:clamp(24px,2.6vw,34px);}
+
+  /* from / to visual */
+  .shift{display:flex; align-items:center; gap:clamp(12px,1.8vw,24px); margin-top:clamp(40px,5vw,64px); max-width:600px;}
+  .shift-node{display:flex; flex-direction:column; gap:6px;}
+  .shift-node .big{font-family:var(--serif); font-size:clamp(24px,2.6vw,34px); line-height:1; color:rgba(255,254,241,.78);}
+  .shift-node .lb{font-family:var(--sans); font-size:clamp(12px,1.1vw,14px); color:rgba(255,254,241,.5);}
+  .shift-node.now{text-align:right;}
+  .shift-node.now .big{color:var(--sky);}
+  .shift-node.now .lb{color:rgba(167,189,213,.8);}
+  .shift-line{flex:1; height:1px; background:rgba(255,254,241,.28);}
+  .shift-arr{width:18px; height:18px; color:var(--sky); margin:0 -8px 0 -16px; flex:none;}
+
+  /* converge visual (slide 05 · the match) — two paths meeting on one word */
+  .meet{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:clamp(12px,2vw,30px); margin-top:clamp(34px,4.4vw,58px); }
+  .meet .side{display:flex; flex-direction:column; gap:6px; max-width:15ch;}
+  .meet .side .big{font-family:var(--serif); font-size:clamp(20px,2.2vw,30px); line-height:1.05; color:var(--ink);}
+  .meet .side .lb{font-family:var(--sans); font-size:clamp(12px,1.1vw,14px); color:var(--muted);}
+  .meet .side.l{text-align:right;}
+  .meet .side.r{text-align:left;}
+  .meet .center{display:flex; flex-direction:column; align-items:center; gap:6px; padding:0 clamp(4px,.8vw,10px);}
+  .meet .center .word{font-family:var(--serif); font-style:italic; font-size:clamp(30px,3.6vw,50px); line-height:1; color:var(--grass);}
+  .meet .center .lb{font-family:var(--sans); font-size:clamp(11px,1vw,13px); letter-spacing:.06em; text-transform:uppercase; color:var(--sand);}
+  .meet .arr{width:clamp(20px,2.2vw,28px); height:auto; color:var(--sand); flex:none;}
+  @media (max-width:720px){
+    .meet{flex-direction:column; gap:14px;}
+    .meet .side,.meet .side.l,.meet .side.r{text-align:center; max-width:none;}
+    .meet .arr{transform:rotate(90deg);}
+  }
+
+  .rows{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:clamp(30px,4vw,48px);
+    border-top:.5px solid rgba(42,55,35,.2); }
+  .rows .col{ padding:clamp(18px,1.8vw,24px) clamp(20px,2vw,28px) 4px 0; }
+  .rows .col + .col{ border-left:.5px solid rgba(42,55,35,.2); padding-left:clamp(20px,2vw,28px); }
+  .rows .k{ font-family:var(--sans); font-weight:500; font-size:clamp(15px,1.35vw,18px); color:var(--ink); }
+  .rows .v{ font-family:var(--sans); font-weight:400; font-size:clamp(14px,1.18vw,16px); color:var(--muted); margin-top:6px; line-height:1.5; }
+  .slide.dark .rows{border-color:rgba(255,254,241,.22);}
+  .slide.dark .rows .col + .col{border-color:rgba(255,254,241,.22);}
+  .slide.dark .rows .k{color:var(--canvas);}
+  .slide.dark .rows .v{color:rgba(255,254,241,.62);}
+
+  .kicker{ font-family:var(--serif); font-style:italic; font-size:clamp(20px,2vw,28px); color:var(--sand); margin-top:clamp(26px,3.2vw,40px); }
+  .slide:not(.dark) .kicker{color:var(--grass);}
+
+  .route{width:100%; max-width:760px; margin-top:clamp(30px,4vw,50px); height:auto; display:block;}
+  .stackline{font-family:var(--sans); font-size:clamp(12px,1.05vw,14px); color:var(--muted); letter-spacing:.02em; margin-top:clamp(16px,2vw,24px); line-height:1.6;}
+  .stackline .hl{color:var(--sand); font-weight:500;}
+
+  .duo{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,4vw,64px); margin-top:clamp(30px,3.6vw,46px); }
+  .duo .blk{ border-top:.5px solid rgba(42,55,35,.2); padding-top:clamp(14px,1.5vw,18px); }
+  .duo .lbl{ font-family:var(--sans); font-weight:500; font-size:clamp(17px,1.7vw,22px); color:var(--ink); margin-bottom:12px; letter-spacing:-.01em; }
+  .slide.dark .duo .lbl{ color:var(--canvas); }
+  .duo .txt{ font-family:var(--sans); font-weight:400; font-size:clamp(15px,1.3vw,18px); line-height:1.55; color:var(--bodyink); }
+  .duo .txt .fig{ color:var(--ink); font-weight:500; }
+  .slide.dark .duo .blk{ border-color:rgba(255,254,241,.22); }
+  .slide.dark .duo .txt{ color:rgba(255,254,241,.78); }
+  .slide.dark .duo .txt .fig{ color:#fff; }
+
+  /* deliverables: two partnership tiers */
+  .tiers{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,3.6vw,56px); margin-top:clamp(16px,2vw,26px); }
+  .tier .th{ border-top:1.5px solid var(--analog); padding-top:clamp(12px,1.4vw,16px); }
+  .tier .tname{ font-family:var(--sans); font-weight:500; font-size:clamp(18px,1.75vw,23px); color:var(--canvas); letter-spacing:-.01em; }
+  .tier .tcond{ font-family:var(--sans); font-weight:400; font-size:clamp(12.5px,1.1vw,14.5px); color:var(--analog); margin-top:5px; }
+  .tier ul{ list-style:none; margin-top:clamp(10px,1.3vw,15px); display:flex; flex-direction:column; gap:clamp(7px,.95vw,11px); }
+  .tier li{ position:relative; padding-left:1.3em; font-family:var(--sans); font-weight:400; font-size:clamp(13.5px,1.15vw,15.5px); line-height:1.46; color:rgba(255,254,241,.76); }
+  .tier li::before{ content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--analog); }
+  .tier li b{ color:#fff; font-weight:500; }
+  .tier li.plus{ color:var(--sand); font-style:italic; }
+  .tier li.plus::before{ background:none; }
+  /* recommended tier + muted tier */
+  .tier .pref{ display:inline-block; vertical-align:middle; font-weight:500; font-size:clamp(10px,.9vw,11.5px);
+    letter-spacing:.07em; text-transform:uppercase; color:#2A2A20; background:var(--analog); padding:3px 9px; border-radius:100px; margin-left:.6em; }
+  .tier.muted .th{ border-color:rgba(255,254,241,.28); }
+  .tier.muted .tcond{ color:rgba(255,254,241,.5); }
+  .tier.muted li{ color:rgba(255,254,241,.58); }
+  .tier.muted li b{ color:rgba(255,254,241,.82); }
+  .tier.muted li::before{ background:rgba(255,254,241,.4); }
+
+  .links{ display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px); margin-top:clamp(26px,3.2vw,40px); }
+  .links a{ font-family:var(--sans); font-weight:400; font-size:clamp(15px,1.4vw,19px); color:var(--canvas);
+    text-decoration:none; border-bottom:.5px solid rgba(255,254,241,.45); padding-bottom:3px; }
+  .links a.lead-link{color:var(--sand); border-color:var(--sand);}
+
+  .brandlock{display:inline-flex; align-items:center; gap:.5em; color:var(--grass); flex-wrap:wrap;}
+  .brandlock svg{width:clamp(28px,2.8vw,38px); height:auto;}
+  .brandlock .wm{font-family:var(--sans); font-weight:500; font-size:clamp(15px,1.4vw,19px); letter-spacing:.01em; color:var(--grass);}
+  .brandlock .x{opacity:.5; font-family:var(--sans); font-weight:400; font-size:clamp(15px,1.4vw,19px);}
+  .brandlock .bl-analogue{font-family:var(--sans); font-weight:500; font-size:clamp(16px,1.5vw,21px); letter-spacing:-.01em; text-transform:lowercase; color:var(--canvas);}
+  .slide.dark .brandlock,.slide.dark .brandlock .wm{color:var(--canvas);}
+
+  .mark{position:absolute; top:var(--padv); left:var(--pad); display:inline-flex; align-items:center; gap:.45em; color:var(--grass);}
+  .mark svg{width:20px; height:auto;}
+  .mark span{font-family:var(--sans); font-weight:400; font-size:13px; color:var(--muted); letter-spacing:.01em;}
+  .slide.dark .mark{color:var(--canvas);}
+  .slide.dark .mark span{color:rgba(255,254,241,.6);}
+
+  #progresswrap{position:fixed; top:0; left:0; right:0; height:3px; background:rgba(42,55,35,.08); z-index:50;}
+  #progress{height:100%; width:0; background:var(--grass); transition:width .6s cubic-bezier(.65,0,.2,1);}
+  .nav{position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:50; display:flex; gap:8px;}
+  .nav button{ width:42px; height:42px; border-radius:50%; border:.5px solid rgba(42,55,35,.22);
+    background:var(--canvas); cursor:pointer; color:var(--ink); display:grid; place-items:center; transition:.2s; font-size:0;}
+  .nav button:hover{background:var(--ink); color:var(--canvas); border-color:var(--ink);}
+  .nav button:disabled{opacity:.25; cursor:default;}
+  .nav button svg{width:17px; height:17px;}
+  #counter{position:fixed; bottom:33px; right:30px; z-index:50; font-family:var(--sans); font-size:13px; letter-spacing:.06em; color:var(--muted);}
+
+  /* intro (Lottie logo animation) */
+  #intro{position:fixed; inset:0; z-index:200; background:var(--canvas); display:flex; align-items:center; justify-content:center; transition:opacity .7s ease;}
+  #intro.hide{opacity:0; pointer-events:none;}
+  #introAnim{width:min(90vw,880px); aspect-ratio:16/9;}
+  #introFallback{display:none; width:clamp(120px,16vw,190px); color:var(--grass); opacity:0; animation:introFade .6s ease forwards;}
+  #intro.static #introAnim{display:none;}
+  #intro.static #introFallback{display:block;}
+  @keyframes introFade{to{opacity:1;}}
+
+  .reveal>*{opacity:0; transform:translateY(14px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);}
+  .slide.active .reveal>*{opacity:1; transform:none;}
+  .slide.active .reveal>*:nth-child(1){transition-delay:.06s;}
+  .slide.active .reveal>*:nth-child(2){transition-delay:.16s;}
+  .slide.active .reveal>*:nth-child(3){transition-delay:.26s;}
+  .slide.active .reveal>*:nth-child(4){transition-delay:.36s;}
+  .slide.active .reveal>*:nth-child(5){transition-delay:.46s;}
+
+  @media (max-width:720px){
+    .rows{grid-template-columns:1fr; border-top:none; margin-top:24px;}
+    .rows .col{border-top:.5px solid rgba(42,55,35,.18); padding:16px 0 8px;}
+    .rows .col + .col{border-left:none; padding-left:0;}
+    .slide.dark .rows .col{border-color:rgba(255,254,241,.2);}
+    .duo{grid-template-columns:1fr; gap:24px;}
+    .tiers{grid-template-columns:1fr; gap:28px;}
+    .mark{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal>*{opacity:1; transform:none; transition:none;}
+    #track{transition:none;}
+  }
+  @media print{
+    @page{size:1280px 720px; margin:0;}
+    body{overflow:visible; background:#fff;}
+    #intro{display:none;}
+    #track{display:block; transform:none!important; height:auto; width:auto;}
+    .slide{height:720px; width:1280px; page-break-after:always; break-after:page; overflow:hidden;}
+    .reveal>*{opacity:1!important; transform:none!important;}
+    #progresswrap,.nav,#counter{display:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logomark" viewBox="0 0 970.79 511.74">
+    <polygon fill="currentColor" points="970.79 413.54 613.32 510.85 590.43 471.25 575.75 445.83 565.01 427.21 550.52 402.1 538.82 381.82 527.25 361.8 498.14 311.46 485.68 289.91 470.68 315.91 443.73 362.63 432.54 381.95 420.66 402.42 407.31 425.62 406.23 427.52 395.3 446.4 380.93 471.32 357.6 511.74 0 417.42 29.49 305.67 291.88 374.83 99.22 183.76 180.58 101.7 373.18 292.71 301.99 30.96 413.48 .64 484.79 262.45 553.95 0 665.69 29.49 596.54 292.01 787.67 99.29 869.73 180.65 678.53 373.37 940.35 302.05 970.79 413.54"/>
+  </symbol>
+  <symbol id="arrowR" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="arrowL" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<div id="intro"><div id="introAnim"></div><svg id="introFallback" viewBox="0 0 970.79 511.74" aria-hidden="true"><use href="#logomark"/></svg></div>
+
+<div id="progresswrap"><div id="progress"></div></div>
+
+<div id="track">
+
+  <!-- 1 · COVER -->
+  <section class="slide cover">
+    <div class="inner reveal">
+      <div class="cobrand">
+        <span class="cb-side">
+          <svg class="cb-btb" viewBox="0 0 970.79 511.74" role="img" aria-label="Back to Being"><use href="#logomark"/></svg>
+          <span class="cb-label">back to being</span>
+        </span>
+        <span class="cb-x">&times;</span>
+        <span class="cb-side">
+          <span class="cb-analogue">analogue</span>
+          <span class="cb-label">amsterdam</span>
+        </span>
+      </div>
+      <h1>Technology should give our attention <span class="it">back.</span></h1>
+      <div class="eyebrow" style="margin-bottom:0;">A proposal for Analogue</div>
+      <div class="cover-meta">Summer 2026 · backtobeing.tech</div>
+    </div>
+  </section>
+
+  <!-- 2 · THE THESIS -->
+  <section class="slide dark">
+    <div class="mark"><svg viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg><span>back to being</span></div>
+    <div class="inner reveal">
+      <div class="eyebrow">Our thesis</div>
+      <h2 class="xl">Being busy isn't being <span class="it">present.</span></h2>
+      <p class="lead">Our generation grew up always on: always behind, never quite here. The shift worth betting on goes back toward presence. <span class="em">Technology that gives our attention back, instead of taking more of it.</span></p>
+      <div class="shift">
+        <div class="shift-node"><span class="big">always on</span><span class="lb">the default today</span></div>
+        <span class="shift-line"></span>
+        <svg class="shift-arr" viewBox="0 0 24 24"><use href="#arrowR"/></svg>
+        <div class="shift-node now"><span class="big">present</span><span class="lb">where we're headed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · WHAT WE DO -->
+  <section class="slide">
+    <div class="mark"><svg viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg><span>back to being</span></div>
+    <div class="inner reveal">
+      <div class="eyebrow">What we do</div>
+      <h2>The world as <span class="it">our office.</span></h2>
+      <p class="lead">We're Caesar, Stijn and Max, three founders who build with AI agents all day, heads down, screens on. This summer we do it differently. We walk 120 km of the Camino and let the agents build as we go: laptop in the backpack, Starlink overhead, glasses for a screen. <span class="em">Voice in, a joystick to steer, the screen on our face, hands and eyes free for the trail.</span></p>
+      <svg class="route" viewBox="0 0 920 108" role="img" aria-label="Route from Tui, Portugal to Santiago, Spain, 120 km over 6 days">
+        <text x="460" y="20" text-anchor="middle" fill="#B9A26E" font-family="Inter, sans-serif" font-size="14" font-weight="500" letter-spacing="1.5">120 km · 6 days</text>
+        <line x1="74" y1="58" x2="846" y2="58" stroke="#97A081" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="1.5 8" stroke-linecap="round"/>
+        <circle cx="333" cy="58" r="3" fill="#97A081" fill-opacity="0.55"/>
+        <circle cx="587" cy="58" r="3" fill="#97A081" fill-opacity="0.55"/>
+        <circle cx="74" cy="58" r="6.5" fill="#97A081"/>
+        <circle cx="846" cy="58" r="6.5" fill="#2A3723"/>
+        <text x="68" y="90" fill="#2A3723" font-family="Inter, sans-serif" font-size="15.5" font-weight="500">Tui<tspan fill="#8b9183" font-weight="400"> · Portugal</tspan></text>
+        <text x="852" y="90" text-anchor="end" fill="#2A3723" font-family="Inter, sans-serif" font-size="15.5" font-weight="500">Santiago<tspan fill="#8b9183" font-weight="400"> · Spain</tspan></text>
+      </svg>
+      <div class="stackline">AI agents in the backpack · voice via Wispr Flow · Switch joystick · Xreal glasses · Starlink · <span class="hl">and a film camera each</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · WHERE ANALOGUE COMES IN -->
+  <section class="slide dark analog">
+    <div class="mark"><svg viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg><span>back to being</span></div>
+    <div class="inner reveal">
+      <div class="eyebrow">Where Analogue comes in</div>
+      <h2 class="lg">Six days, shot on <span class="it">film.</span></h2>
+      <p class="lead">These are the most present days of our lives, and filming them on a phone would betray the point. So we shoot the walk the slow way, on your cameras and your film: a mini-documentary and a photo book. <span class="em">For a story about slowing down, analog isn't a style choice. It's the only honest medium.</span></p>
+      <div class="rows">
+        <div class="col"><div class="k">The mini-documentary</div><div class="v">A short film of the six days: three founders, agents in a backpack, 120 km on foot. Shot on film, so the medium carries the message before a word is spoken.</div></div>
+        <div class="col"><div class="k">The photo book</div><div class="v">A small printed book of the walk. A handful of frames, chosen slowly, the way a photo is meant to be looked at more than once. Your cameras, your film, credited throughout.</div></div>
+        <div class="col"><div class="k">Why film, not phone</div><div class="v">A story about presence can't be told by the thing that steals it. Film makes us wait, choose, and look back once. That's your motto and ours, in a single gesture.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · THE MATCH -->
+  <section class="slide">
+    <div class="mark"><svg viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg><span>back to being</span></div>
+    <div class="inner reveal">
+      <div class="eyebrow">Why us, why you</div>
+      <h2>Same idea, opposite <span class="it">directions.</span></h2>
+      <p class="lead">You ask people to put the phone down and pick up film. We make the technology quieter until it disappears into a backpack. Opposite methods, one destination: a moment you're actually in. <span class="em">"Take your time" and "back to being" are the same sentence, said by a camera shop and a software team.</span></p>
+      <div class="meet">
+        <div class="side l"><span class="big">Put the phone down.</span><span class="lb">Analogue's way</span></div>
+        <svg class="arr" viewBox="0 0 24 24"><use href="#arrowR"/></svg>
+        <div class="center"><span class="word">present</span><span class="lb">where you both land</span></div>
+        <svg class="arr" viewBox="0 0 24 24"><use href="#arrowL"/></svg>
+        <div class="side r"><span class="big">Make the tech quiet.</span><span class="lb">our way</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · WHY MIND -->
+  <section class="slide dark">
+    <div class="mark"><svg viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg><span>back to being</span></div>
+    <div class="inner reveal">
+      <div class="eyebrow">Why we walk</div>
+      <h2 class="xl">MIND is the whole <span class="it">point.</span></h2>
+      <p class="lead">What we build on the walk, we hand over for free to Stichting MIND, one of the largest mental-health organisations in the Netherlands. <span class="em">The walk ends, the product stays.</span> That's the proof this isn't a stunt: something real comes out of it, and the film and the book are how people get to watch it happen.</p>
+      <div class="kicker">The walk ends. The work keeps going.</div>
+    </div>
+  </section>
+
+  <!-- 7 · THE ASK -->
+  <section class="slide">
+    <div class="mark"><svg viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg><span>back to being</span></div>
+    <div class="inner reveal">
+      <div class="eyebrow">The ask</div>
+      <h2>What we're <span class="it">asking.</span></h2>
+      <p class="lead">One thing, really: the cameras and film to shoot this properly, and ideally to keep, so the story can keep being told. We'd pick the exact kit together in the shop.</p>
+      <div class="duo">
+        <div class="blk"><div class="lbl">Who's already in</div><div class="txt">We have <span class="fig">Watermelon, Remote, Helloprint, n8n and Wispr Flow</span> backing the walk. Analogue is the one partner whose product doesn't just support the story: it becomes the way the story is told.</div></div>
+        <div class="blk"><div class="lbl">What we're looking for</div><div class="txt">Cameras and film for three founders across the full route, <span class="fig">developing and scanning</span> when we're back, and your name as the <span class="fig">photography partner</span> in the film and the book. The next page shows two ways in.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · DELIVERABLES -->
+  <section class="slide dark analog">
+    <div class="mark"><svg viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg><span>back to being</span></div>
+    <div class="inner reveal">
+      <div class="eyebrow">The proposal</div>
+      <h2 class="lg">Two ways to come <span class="it">in.</span></h2>
+      <p class="lead">Both are in-kind, camera for camera. On either, you're the credited photography partner, and we'd pick the exact kit together in the shop.</p>
+      <div class="tiers">
+        <div class="tier muted">
+          <div class="th">
+            <div class="tname">The loan</div>
+            <div class="tcond">the cameras come home</div>
+          </div>
+          <ul>
+            <li><b>Three film cameras on loan</b> for the six days, one per founder, plus film for the full route.</li>
+            <li><b>Developing and scanning</b> of every roll when we're back in Amsterdam.</li>
+            <li><b>Credit as photography partner</b> in the mini-documentary and across our channels.</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="th">
+            <div class="tname">The partner <span class="pref">our preference</span></div>
+            <div class="tcond">everything above, and the cameras stay</div>
+          </div>
+          <ul>
+            <li class="plus">Everything in The loan, plus:</li>
+            <li>The cameras are <b>ours to keep</b>, so the story keeps being shot long after the trail, with your name on it.</li>
+            <li>A <b>printed photo book</b> of the walk on your cameras, co-branded and yours to sell or show in the shop.</li>
+            <li>First option to host the frames as a <b>pop-up exhibition on the Zeedijk</b>: the walk, on your walls.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-family:var(--sans); font-size:clamp(13.5px,1.15vw,15px); line-height:1.5; color:rgba(255,254,241,.62); margin-top:clamp(13px,1.6vw,20px); max-width:66ch;">A starting point, not a menu. A photowalk tie-in, a film stock to test, an in-store night: if you have an idea of your own, let's shape it over coffee at the shop.</p>
+    </div>
+  </section>
+
+  <!-- 9 · CLOSE -->
+  <section class="slide tree dark">
+    <div class="inner reveal">
+      <div class="eyebrow">The invitation</div>
+      <h2 class="xl">Take your time. So will <span class="it">we.</span></h2>
+      <p class="lead">We'll capture all six days on film, with your cameras where the story is actually made. <span class="em">We'd love Analogue in it from the first frame,</span> and to leave MIND something real that keeps going long after the walk. Let's talk it through at the shop.</p>
+      <div class="links">
+        <a class="lead-link" href="mailto:stijn@backtobeing.tech">stijn@backtobeing.tech</a>
+        <a href="https://backtobeing.tech">backtobeing.tech</a>
+      </div>
+      <div class="brandlock" style="margin-top:clamp(36px,4.5vw,58px);">
+        <svg class="bl-mark" viewBox="0 0 970.79 511.74"><use href="#logomark"/></svg>
+        <span class="wm">back to being</span>
+        <span class="x">&times;</span>
+        <span class="bl-analogue">analogue</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<nav class="nav">
+  <button id="prev" aria-label="Previous slide"><svg><use href="#arrowL"/></svg></button>
+  <button id="next" aria-label="Next slide"><svg><use href="#arrowR"/></svg></button>
+</nav>
+<div id="counter">01 / 09</div>
+
+<script>
+  const track=document.getElementById('track');
+  const slides=[...document.querySelectorAll('.slide')];
+  const progress=document.getElementById('progress');
+  const counter=document.getElementById('counter');
+  const prevBtn=document.getElementById('prev');
+  const nextBtn=document.getElementById('next');
+  let i=0;
+  const pad2=n=>String(n).padStart(2,'0');
+  function update(){
+    track.style.transform='translateX(-'+(i*100)+'vw)';
+    progress.style.width=(i/(slides.length-1)*100)+'%';
+    counter.textContent=pad2(i+1)+' / '+pad2(slides.length);
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    prevBtn.disabled=(i===0); nextBtn.disabled=(i===slides.length-1);
+  }
+  function go(n){ i=Math.max(0,Math.min(slides.length-1,n)); update(); }
+  window.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+  });
+  nextBtn.addEventListener('click',()=>go(i+1));
+  prevBtn.addEventListener('click',()=>go(i-1));
+  let x0=null,y0=null;
+  window.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  window.addEventListener('touchend',e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1);} x0=null;y0=null; },{passive:true});
+  update();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>
+  (function(){
+    var intro=document.getElementById('intro');
+    if(!intro) return;
+    var MIN=1300, MAX=4500, start=Date.now(), done=false;
+    function fadeOut(){
+      if(done) return; done=true;
+      var wait=Math.max(0, MIN-(Date.now()-start));
+      setTimeout(function(){
+        intro.classList.add('hide');
+        setTimeout(function(){ if(intro&&intro.parentNode) intro.parentNode.removeChild(intro); }, 750);
+      }, wait);
+    }
+    function staticSplash(){ intro.classList.add('static'); setTimeout(fadeOut, 400); }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || typeof lottie==='undefined'){ staticSplash(); return; }
+    try{
+      var anim=lottie.loadAnimation({ container:document.getElementById('introAnim'), renderer:'svg', loop:false, autoplay:true, path:'logo-animation.json' });
+      anim.setSpeed(1);
+      anim.addEventListener('complete', fadeOut);
+      anim.addEventListener('data_failed', staticSplash);
+      setTimeout(fadeOut, MAX);
+    }catch(e){ staticSplash(); }
+  })();
+</script>
+</body>
+</html>
